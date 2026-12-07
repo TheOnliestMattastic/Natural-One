@@ -51,17 +51,17 @@ func _handle_draw(deck, spend_action: bool) -> void:
 		ui.refresh_actions()
 
 	# Resolve card-type / card-specific behavior
-	if card is CardDeck and card.card_data.action != null:
-		card.card_data.action.execute(card, self)
-	elif card is CardDeck:
-		_resolve_by_type(card)
+	if card is CardDeck:
+		if card.card_data.action != null: card.card_data.action.execute(card, self)
+		else: _resolve_by_type(card)
 
 func _resolve_by_type(card: CardDeck) -> void:
 	# TODO: add signals for card draw actions by type
 	match card.card_data.sort:
 		CardData.Sort.RESOURCE: 
-			print("_resolve_by_type; card: ", card.card_data.title)
-			
+			print("_resolve_by_type; Resource: ", card.card_data.title)
 			#EventBus.gain_menu_requested.emit(card, {})
-		#CardData.CardType.ENCOUNTER:
+		
+		CardData.Sort.HAZARD:
+			print("_resolve_by_type; Hazard: ", card.card_data.title)
 			#EventBus.encounter_roll_requested.emit(card, 6, 4)
