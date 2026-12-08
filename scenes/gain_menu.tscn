@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bushubiv72kp7"]
 
+[ext_resource type="PackedScene" uid="uid://dsm0gysm47txb" path="res://scenes/button.tscn" id="2_7cjrj"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngplo"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -25,6 +27,8 @@ offset_right = 96.0
 offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_ngplo")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=179481504]
@@ -38,5 +42,12 @@ horizontal_alignment = 1
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1237238557]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 4
 columns = 3
+
+[node name="Button" parent="VBoxContainer" unique_id=1965029988 instance=ExtResource("2_7cjrj")]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 10
+text = "Take all"
