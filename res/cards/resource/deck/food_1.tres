@@ -1,13 +1,22 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://25u37gw4xvug"]
 
+[ext_resource type="Script" uid="uid://db64pdif6km8r" path="res://scripts/card_actions/card_gain_action.gd" id="1_6yjnd"]
 [ext_resource type="Texture2D" uid="uid://dgokdf5p085pb" path="res://assets/icon-packs/delapouite/chanterelles.svg" id="1_u0usm"]
 [ext_resource type="Script" uid="uid://bbvbfp88y36by" path="res://scripts/res/card_data.gd" id="2_6yjnd"]
+
+[sub_resource type="Resource" id="Resource_ub3f8"]
+script = ExtResource("1_6yjnd")
+gained = {
+"food": 1
+}
+metadata/_custom_type_script = "uid://db64pdif6km8r"
 
 [resource]
 script = ExtResource("2_6yjnd")
 id = "food_1"
 title = "Forest Mushrooms"
 type = 1
+action = SubResource("Resource_ub3f8")
 description = "A small cluster of sun-dried fungi discovered growing on a decaying log."
 effects = "+1 Fresh Food"
 art = ExtResource("1_u0usm")

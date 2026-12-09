@@ -1,13 +1,22 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dfl6dy0j5oan8"]
 
+[ext_resource type="Script" uid="uid://db64pdif6km8r" path="res://scripts/card_actions/card_gain_action.gd" id="1_j6e0k"]
 [ext_resource type="Texture2D" uid="uid://cav5688kib0a5" path="res://assets/icon-packs/delapouite/berry-bush.svg" id="1_u0usm"]
 [ext_resource type="Script" uid="uid://bbvbfp88y36by" path="res://scripts/res/card_data.gd" id="2_6yjnd"]
+
+[sub_resource type="Resource" id="Resource_wa3i0"]
+script = ExtResource("1_j6e0k")
+gained = {
+"food": 2
+}
+metadata/_custom_type_script = "uid://db64pdif6km8r"
 
 [resource]
 script = ExtResource("2_6yjnd")
 id = "food_2"
 title = "Foraged Berries"
 type = 1
+action = SubResource("Resource_wa3i0")
 description = "A handful of small, sweet wild berries picked from low-lying bushes along the trail."
 effects = "+2 Fresh Food"
 art = ExtResource("1_u0usm")

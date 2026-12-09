@@ -1,13 +1,22 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bdy0oqj6ydt08"]
 
+[ext_resource type="Script" uid="uid://db64pdif6km8r" path="res://scripts/card_actions/card_gain_action.gd" id="1_ecnq5"]
 [ext_resource type="Texture2D" uid="uid://pd6ilnyqlwx4" path="res://assets/icon-packs/delapouite/silex.svg" id="1_hrh5h"]
 [ext_resource type="Script" uid="uid://bbvbfp88y36by" path="res://scripts/res/card_data.gd" id="2_hfiec"]
+
+[sub_resource type="Resource" id="Resource_gf4ij"]
+script = ExtResource("1_ecnq5")
+gained = {
+"stone": 2
+}
+metadata/_custom_type_script = "uid://db64pdif6km8r"
 
 [resource]
 script = ExtResource("2_hfiec")
 id = "stone_2"
 title = "Flint Shards"
 type = 4
+action = SubResource("Resource_gf4ij")
 description = "A sharp, fractured pieces of dark stone capable of holding a cutting edge."
 effects = "+2 Stone"
 art = ExtResource("1_hrh5h")
