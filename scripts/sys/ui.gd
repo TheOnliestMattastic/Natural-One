@@ -17,10 +17,15 @@ extends CanvasLayer
 @onready var resources: HBoxContainer = $MenuTabContainer/Hand/ScrollContainer/Resources
 @onready var equipment: Equipment = $MenuTabContainer/Equipment
 @onready var items: HBoxContainer = $MenuTabContainer/Equipment/Items
+@onready var play_area_ui: PlayArea = $PlayAreaUI
 
 # crafting menu
 const CRAFTING_MENU := preload("uid://qgf6n34ehc5f")
 var crafting_menu: CraftingMenu = null
+
+# gain menu
+const GAIN_MENU := preload("uid://bushubiv72kp7")
+var gain_menu: GainMenu = null
 
 func _ready() -> void:
 	refresh_ui()
@@ -74,4 +79,13 @@ func toggle_crafting_menu() -> void:
 		crafting_menu = null
 	else: # draw menu
 		crafting_menu = CRAFTING_MENU.instantiate()
-		play_area.add_child(crafting_menu)
+		play_area_ui.add_child(crafting_menu)
+
+func draw_gain_menu(_card: CardHand, _ammount: int = 1) -> void:
+	if is_instance_valid(gain_menu): # free menu if it already exists
+		gain_menu.queue_free()
+		gain_menu = null
+	else: # draw menu
+		gain_menu = GAIN_MENU.instantiate()
+		play_area_ui.add_child(gain_menu)
+		gain_menu.add_card(_card)

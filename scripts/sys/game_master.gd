@@ -73,3 +73,7 @@ func _on_gain_menu_requested(_card: CardDeck, _gained: Dictionary) -> void:
 	for id: String in gained.keys():
 		amount = int(gained[id])
 		print("_on_gain_menu_requested: ", card.card_data.title, ". Gaining ", id, ": ", amount)
+		
+		var gained_card: CardHand = get_card_hand(id)
+		ui.draw_gain_menu(gained_card)
+		
