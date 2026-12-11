@@ -21,5 +21,6 @@ func _on_item_scene_reparent_requested(card: Control) -> void:
 func _on_button_pressed(button: String) -> void:
 	match button:
 		"Take all": 
-			print("Pressed: ", button)
+			for card in grid_container.get_children():
+				print(card.card_data.title)
 			queue_free()
