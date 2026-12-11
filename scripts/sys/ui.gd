@@ -81,11 +81,9 @@ func toggle_crafting_menu() -> void:
 		crafting_menu = CRAFTING_MENU.instantiate()
 		play_area_ui.add_child(crafting_menu)
 
-func draw_gain_menu(_card: CardHand, _ammount: int = 1) -> void:
-	if is_instance_valid(gain_menu): # free menu if it already exists
-		gain_menu.queue_free()
-		gain_menu = null
-	else: # draw menu
-		gain_menu = GAIN_MENU.instantiate()
-		play_area_ui.add_child(gain_menu)
-		gain_menu.add_card(_card)
+func draw_gain_menu(card: CardHand, amount: int = 1) -> void:
+	gain_menu = GAIN_MENU.instantiate()
+	play_area_ui.add_child(gain_menu)
+	for number in amount:
+		var gained_card = card.duplicate()
+		gain_menu.add_card(gained_card)

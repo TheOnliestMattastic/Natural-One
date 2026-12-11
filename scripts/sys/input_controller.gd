@@ -37,8 +37,6 @@ func _on_button_pressed(button: String) -> void:
 				ui.draw_resource_card(card)
 		"Quit":
 			get_tree().quit()
-		_:
-			print(button)
 
 func _handle_draw(deck, spend_action: bool) -> void:
 	var card = game_master.get_card(deck)
